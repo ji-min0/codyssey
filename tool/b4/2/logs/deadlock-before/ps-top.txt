@@ -1,0 +1,50 @@
+## 2026-12-16 14:21:49
+$ ps -ef | grep agent-leak-app
+agent-a+   25046   25035  0 14:21 ?        00:00:00 /home/agent-admin/agent-app/agent-leak-app
+agent-a+   25048   25046  0 14:21 ?        00:00:00 /home/agent-admin/agent-app/agent-leak-app
+agent-a+   25169       0  0 14:21 ?        00:00:00 bash -c { echo "## $(date '+%F %T')"; echo '$ ps -ef | grep agent-leak-app'; ps -ef | grep '[a]gent-leak-app'; echo; echo '$ ps -L'; ps -L -C agent-leak-app -o pid,ppid,lwp,stat,wchan:20,time,pcpu,rss; echo; echo '$ top -H -b -n 1'; top -H -b -n 1 -p $(pgrep -n -x agent-leak-app); echo; } >> /logs/deadlock-before/ps-top.txt
+
+$ ps -L
+    PID    PPID     LWP STAT WCHAN                    TIME %CPU   RSS
+  25046   25035   25046 S    do_wait              00:00:00  0.2  1628
+  25048   25046   25048 SNl  futex_do_wait        00:00:00  0.1 16852
+  25048   25046   25097 SNl  futex_do_wait        00:00:00  0.0 16852
+  25048   25046   25098 SNl  futex_do_wait        00:00:00  0.0 16852
+
+$ top -H -b -n 1
+top - 14:21:49 up 14 min,  0 users,  load average: 0.21, 0.18, 0.07
+Threads:   3 total,   0 running,   3 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  0.0 us,  0.0 sy,  0.0 ni,100.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
+MiB Mem :   3916.3 total,   2947.7 free,    356.9 used,    611.7 buff/cache
+MiB Swap:   1024.0 total,   1024.0 free,      0.0 used.   3393.9 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+  25048 agent-a+  30  10  169668  16852   8508 S   0.0   0.4   0:00.02 agent-l+
+  25097 agent-a+  30  10  169668  16852   8508 S   0.0   0.4   0:00.00 agent-l+
+  25098 agent-a+  30  10  169668  16852   8508 S   0.0   0.4   0:00.00 agent-l+
+
+## 2026-12-16 14:22:20
+$ ps -ef | grep agent-leak-app
+agent-a+   25046   25035  0 14:21 ?        00:00:00 /home/agent-admin/agent-app/agent-leak-app
+agent-a+   25048   25046  0 14:21 ?        00:00:00 /home/agent-admin/agent-app/agent-leak-app
+agent-a+   25391       0  0 14:22 ?        00:00:00 bash -c { echo "## $(date '+%F %T')"; echo '$ ps -ef | grep agent-leak-app'; ps -ef | grep '[a]gent-leak-app'; echo; echo '$ ps -L'; ps -L -C agent-leak-app -o pid,ppid,lwp,stat,wchan:20,time,pcpu,rss; echo; echo '$ top -H -b -n 1'; top -H -b -n 1 -p $(pgrep -n -x agent-leak-app); echo; } >> /logs/deadlock-before/ps-top.txt
+
+$ ps -L
+    PID    PPID     LWP STAT WCHAN                    TIME %CPU   RSS
+  25046   25035   25046 S    do_wait              00:00:00  0.1  1628
+  25048   25046   25048 SNl  futex_do_wait        00:00:00  0.0 16852
+  25048   25046   25097 SNl  futex_do_wait        00:00:00  0.0 16852
+  25048   25046   25098 SNl  futex_do_wait        00:00:00  0.0 16852
+
+$ top -H -b -n 1
+top - 14:22:20 up 14 min,  0 users,  load average: 0.12, 0.16, 0.07
+Threads:   3 total,   0 running,   3 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  0.0 us,  0.0 sy,  0.0 ni,100.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
+MiB Mem :   3916.3 total,   2948.9 free,    355.6 used,    611.7 buff/cache
+MiB Swap:   1024.0 total,   1024.0 free,      0.0 used.   3395.1 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+  25048 agent-a+  30  10  169668  16852   8508 S   0.0   0.4   0:00.02 agent-l+
+  25097 agent-a+  30  10  169668  16852   8508 S   0.0   0.4   0:00.00 agent-l+
+  25098 agent-a+  30  10  169668  16852   8508 S   0.0   0.4   0:00.00 agent-l+
+

@@ -1,0 +1,5 @@
+    PID    PPID     LWP STAT WCHAN                    TIME %CPU   RSS
+  25636   25625   25636 S    do_wait              00:00:00  0.0  1636
+  25638   25636   25638 SNl  futex_do_wait        00:00:00  0.0 529076
+  25638   25636   25652 SNl  poll_schedule_timeou 00:00:00  0.5 529076
+  25638   25636   25653 SNl  poll_schedule_timeou 00:00:00  1.0 529076
