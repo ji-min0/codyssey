@@ -1,0 +1,9 @@
+services:
+  agent:
+    build: .
+    init: true
+    # 앱이 죽어도 컨테이너는 남아 있어야 종료 직후를 관찰할 수 있다
+    command: sleep infinity
+    volumes:
+      - ./scripts:/scripts:ro
+      - ./logs:/logs
