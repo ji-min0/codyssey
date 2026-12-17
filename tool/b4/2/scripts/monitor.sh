@@ -3,6 +3,7 @@
 
 APP="agent-leak-app"
 LOG_FILE="${AGENT_LOG_DIR:?}/monitor.log"
+: "${AGENT_PORT:?}"
 TICKS_PER_SEC=$(getconf CLK_TCK)
 PAGE_BYTES=$(getconf PAGESIZE)
 
@@ -36,7 +37,8 @@ while sleep 1; do
 
     CPU=$(awk -v ticks=$((CPU_TICKS - prev_ticks)) -v hz="$TICKS_PER_SEC" -v us=$((NOW_US - prev_us)) \
         'BEGIN { printf "%.1f", (ticks / hz) / (us / 1000000) * 100 }')
-    log "PID:$PID CPU:${CPU}% RSS:${RSS_MB}MB THREADS:$THREADS STATE:$STATE CPU_TICKS:$CPU_TICKS"
+    ss -tln "sport = :$AGENT_PORT" | grep -q LISTEN && PORT=LISTEN || PORT=CLOSED
+    log "PID:$PID CPU:${CPU}% RSS:${RSS_MB}MB THREADS:$THREADS STATE:$STATE CPU_TICKS:$CPU_TICKS PORT:$PORT"
 done
 
 log "[ERROR] Process '$APP' (PID:$PID) terminated"
