@@ -8,6 +8,11 @@ settings="CPU_MAX_OCCUPY=${CPU_MAX_OCCUPY:?}
 MEMORY_LIMIT=${MEMORY_LIMIT:?}
 MULTI_THREAD_ENABLE=${MULTI_THREAD_ENABLE:?}"
 
+if pgrep -x "$APP" >/dev/null; then
+    echo "${APP}이 이미 실행 중입니다. 먼저 종료하세요: pkill -x $APP" >&2
+    exit 1
+fi
+
 export AGENT_LOG_DIR="/logs/$name"
 mkdir "$AGENT_LOG_DIR"   # 이미 있으면 실패: 이전 증거를 덮어쓰지 않는다
 echo "$settings" > "$AGENT_LOG_DIR/env.txt"
