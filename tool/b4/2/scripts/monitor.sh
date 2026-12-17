@@ -1,9 +1,11 @@
 #!/bin/bash
-# agent-leak-app 프로세스 하나의 CPU/메모리를 1초마다 기록한다. 프로세스가 사라지면 exit 1.
+# agent-leak-app 프로세스 하나의 CPU/메모리를 주기적으로(기본 1초) 기록한다. 프로세스가 사라지면 exit 1.
 
 APP="agent-leak-app"
 LOG_FILE="${AGENT_LOG_DIR:?}/monitor.log"
 : "${AGENT_PORT:?}"
+# 1초보다 짧은 CPU 급등은 평균에 묻히므로 CPU 관측 때는 INTERVAL=0.1로 실행
+INTERVAL="${INTERVAL:-1}"
 TICKS_PER_SEC=$(getconf CLK_TCK)
 PAGE_BYTES=$(getconf PAGESIZE)
 
@@ -30,7 +32,7 @@ if [ -z "$PID" ]; then
 fi
 
 sample
-while sleep 1; do
+while sleep "$INTERVAL"; do
     prev_ticks=$CPU_TICKS
     prev_us=$NOW_US
     sample || break
