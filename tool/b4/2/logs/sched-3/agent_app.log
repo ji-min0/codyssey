@@ -1,0 +1,26 @@
+2026-12-16 15:01:15,409 [INFO] [SafetyGuard] Process priority lowered (nice=10).
+2026-12-16 15:01:15,410 [INFO] Agent listening at port 15034
+2026-12-16 15:01:17,425 [INFO] >>> Scenario Selected: [Healthy System Monitoring]
+2026-12-16 15:01:17,427 [INFO] [Scheduler] Task Scheduler Initialized.
+2026-12-16 15:01:17,427 [INFO] [Scheduler] Registered Tasks: ['Thread-A', 'Thread-B', 'Thread-C']
+2026-12-16 15:01:17,428 [INFO] [Scheduler] Starting task execution...
+2026-12-16 15:01:17,428 [INFO] [Thread-B] Task Started. Calculating... (20%)
+2026-12-16 15:01:17,484 [INFO] [Thread-B] Calculating... (40%)
+2026-12-16 15:01:17,536 [INFO] [Thread-B] Calculating... (60%)
+2026-12-16 15:01:17,589 [INFO] [Thread-B] Calculating... (80%)
+2026-12-16 15:01:17,646 [INFO] [Thread-B] Task Completed. (100%)
+2026-12-16 15:01:17,702 [INFO] [Thread-C] Task Started. Calculating... (20%)
+2026-12-16 15:01:17,757 [INFO] [Thread-C] Calculating... (40%)
+2026-12-16 15:01:17,813 [INFO] [Thread-C] Calculating... (60%)
+2026-12-16 15:01:17,868 [INFO] [Thread-C] Calculating... (80%)
+2026-12-16 15:01:17,921 [INFO] [Thread-C] Task Completed. (100%)
+2026-12-16 15:01:17,979 [INFO] [Thread-A] Task Started. Calculating... (20%)
+2026-12-16 15:01:18,035 [INFO] [Thread-A] Calculating... (40%)
+2026-12-16 15:01:18,089 [INFO] [Thread-A] Calculating... (60%)
+2026-12-16 15:01:18,146 [INFO] [Thread-A] Calculating... (80%)
+2026-12-16 15:01:18,201 [INFO] [Thread-A] Task Completed. (100%)
+2026-12-16 15:01:18,254 [INFO] [Scheduler] All tasks completed.
+2026-12-16 15:01:18,272 [INFO] [MemoryWorker] Current Heap: 25MB
+2026-12-16 15:01:18,272 [INFO] [CpuWorker] Started. Maximum CPU Limit: 50%
+2026-12-16 15:01:18,273 [INFO] [CpuWorker] Current Load: 5.00%
+2026-12-16 15:01:21,308 [INFO] [MemoryWorker] Current Heap: 50MB
