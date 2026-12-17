@@ -1,8 +1,9 @@
 #!/bin/bash
-# agent-leak-app 프로세스 하나의 메모리와 상태를 1초마다 기록한다. 프로세스가 사라지면 exit 1.
+# agent-leak-app 프로세스 하나의 CPU/메모리를 1초마다 기록한다. 프로세스가 사라지면 exit 1.
 
 APP="agent-leak-app"
 LOG_FILE="${AGENT_LOG_DIR:?}/monitor.log"
+TICKS_PER_SEC=$(getconf CLK_TCK)
 PAGE_BYTES=$(getconf PAGESIZE)
 
 log() { echo "[$(date '+%Y-%m-%d %H:%M:%S.%3N')] $*" | tee -a "$LOG_FILE"; }
@@ -13,8 +14,10 @@ sample() {
     read -ra stat 2>/dev/null < "/proc/$PID/stat" || return 1
     # 배열은 0부터라 man proc의 필드 번호보다 1 작다
     STATE=${stat[2]}
+    CPU_TICKS=$((stat[13] + stat[14]))
     THREADS=${stat[19]}
     RSS_MB=$((stat[23] * PAGE_BYTES / 1024 / 1024))
+    NOW_US=${EPOCHREALTIME/./}
     [ "$STATE" != Z ]
 }
 
@@ -25,9 +28,15 @@ if [ -z "$PID" ]; then
     exit 1
 fi
 
+sample
 while sleep 1; do
+    prev_ticks=$CPU_TICKS
+    prev_us=$NOW_US
     sample || break
-    log "PID:$PID RSS:${RSS_MB}MB THREADS:$THREADS STATE:$STATE"
+
+    CPU=$(awk -v ticks=$((CPU_TICKS - prev_ticks)) -v hz="$TICKS_PER_SEC" -v us=$((NOW_US - prev_us)) \
+        'BEGIN { printf "%.1f", (ticks / hz) / (us / 1000000) * 100 }')
+    log "PID:$PID CPU:${CPU}% RSS:${RSS_MB}MB THREADS:$THREADS STATE:$STATE CPU_TICKS:$CPU_TICKS"
 done
 
 log "[ERROR] Process '$APP' (PID:$PID) terminated"
